@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+*.ipynb
+goruntusahteciligitespiti.py
+micc-f2000.zip

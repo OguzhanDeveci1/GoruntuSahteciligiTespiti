@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritma ile Tespit — Görüntü Sahteciliği</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --accent: #6c63ff;
+      --accent-light: #9d75ff;
+      --bg: #060912;
+      --surface: rgba(255,255,255,.04);
+      --border: rgba(255,255,255,.08);
+      --text: #f0f4ff;
+      --muted: rgba(240,244,255,.5);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 70% 60% at 10% 10%, rgba(108,99,255,.15) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 50% at 90% 90%, rgba(108,99,255,.08) 0%, transparent 60%),
+                  var(--bg);
+    }
+    .grid-lines {
+      position: fixed; inset: 0; z-index: 0;
+      background-image: linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* Navbar */
+    .nav { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--muted);
+      font-size: .88rem; font-weight: 500;
+      padding: 8px 16px; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color .2s, border-color .2s;
+    }
+    .nav-back:hover { color: var(--text); border-color: rgba(108,99,255,.4); }
+    .nav-title { font-size: .9rem; color: var(--muted); }
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.3);
+      color: #a09bff; border-radius: 100px;
+      padding: 4px 14px; font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    }
+
+    /* Header */
+    .page-header { margin-bottom: 40px; }
+    .page-header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; }
+    .page-header h1 span { background: linear-gradient(135deg, var(--accent), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-header p { margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.65; max-width: 600px; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed rgba(108,99,255,.35);
+      border-radius: 20px;
+      padding: 56px 32px;
+      text-align: center;
+      background: rgba(108,99,255,.04);
+      cursor: pointer;
+      transition: border-color .25s, background .25s;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--accent);
+      background: rgba(108,99,255,.08);
+    }
+    .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-icon { font-size: 3rem; margin-bottom: 16px; }
+    .upload-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .upload-sub { font-size: .85rem; color: var(--muted); }
+    .upload-types { margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .type-pill { background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.2); color: #a09bff; padding: 3px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+
+    /* Preview */
+    .preview-wrap {
+      display: none; margin-top: 28px;
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .preview-wrap.visible { display: block; }
+    .preview-header { padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .preview-header span { font-size: .85rem; font-weight: 600; color: var(--muted); }
+    .preview-clear { cursor: pointer; font-size: .8rem; color: #ff6b6b; background: none; border: none; cursor: pointer; font-family: inherit; }
+    .preview-img { width: 100%; max-height: 380px; object-fit: contain; background: #0b0e1a; display: block; }
+
+    /* Action */
+    .action-row { margin-top: 24px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .btn-analyze {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff; font-size: .95rem; font-weight: 700;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-analyze:hover:not(:disabled) { opacity: .88; transform: translateY(-2px); }
+    .btn-analyze:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .btn-reset {
+      padding: 14px 24px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: .9rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: color .2s, border-color .2s;
+    }
+    .btn-reset:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
+
+    /* Loader */
+    .loader { display: none; align-items: center; gap: 12px; color: var(--muted); font-size: .9rem; }
+    .loader.visible { display: flex; }
+    .spinner {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(108,99,255,.3);
+      border-top-color: var(--accent);
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Result */
+    .result-card {
+      display: none; margin-top: 36px;
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .result-card.visible { display: block; }
+
+    .result-status {
+      padding: 20px 28px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .result-status.fake { background: rgba(255,80,80,.08); border-bottom: 1px solid rgba(255,80,80,.2); }
+    .result-status.real { background: rgba(0,212,100,.08); border-bottom: 1px solid rgba(0,212,100,.2); }
+    .result-status.error { background: rgba(255,150,0,.08); border-bottom: 1px solid rgba(255,150,0,.2); }
+
+    .status-icon { font-size: 2rem; }
+    .status-text h3 { font-size: 1.05rem; font-weight: 700; }
+    .status-text.fake h3 { color: #ff6060; }
+    .status-text.real h3 { color: #00d464; }
+    .status-text.error h3 { color: #ff9600; }
+    .status-text p { font-size: .88rem; color: var(--muted); margin-top: 3px; }
+
+    .match-badge {
+      margin-left: auto;
+      padding: 6px 16px; border-radius: 100px;
+      font-size: .8rem; font-weight: 700;
+    }
+    .fake .match-badge { background: rgba(255,80,80,.15); color: #ff6060; border: 1px solid rgba(255,80,80,.3); }
+    .real .match-badge { background: rgba(0,212,100,.12); color: #00d464; border: 1px solid rgba(0,212,100,.3); }
+
+    .result-images {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border);
+    }
+    .result-images.single { grid-template-columns: 1fr; }
+    .img-panel { background: #0b0e1a; }
+    .img-panel-header { padding: 12px 18px; background: var(--surface); font-size: .8rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .img-panel img { width: 100%; max-height: 340px; object-fit: contain; display: block; }
+
+    .result-error { padding: 28px; text-align: center; color: #ff9600; font-size: .95rem; }
+
+    @media (max-width: 600px) {
+      .result-images { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div class="grid-lines"></div>
+
+  <div class="page">
+    <nav class="nav">
+      <a class="nav-back" href="/">← Ana Sayfa</a>
+      <span class="nav-title">/ Algoritma Tespiti</span>
+      <span class="nav-badge">SIFT · RANSAC</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Algoritma ile <span>Sahtecilik Tespiti</span></h1>
+      <p>SIFT anahtar noktası eşleştirme ve RANSAC geometrik doğrulama kullanarak görüntüdeki Copy-Move manipülasyonlarını tespit eder.</p>
+    </header>
+
+    <!-- Upload -->
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/*" />
+      <div class="upload-icon">🖼️</div>
+      <div class="upload-text">Görüntü sürükleyin veya tıklayın</div>
+      <div class="upload-sub">Analiz için bir JPEG, PNG veya BMP dosyası seçin</div>
+      <div class="upload-types">
+        <span class="type-pill">JPEG</span>
+        <span class="type-pill">PNG</span>
+        <span class="type-pill">BMP</span>
+        <span class="type-pill">TIFF</span>
+      </div>
+    </div>
+
+    <div class="preview-wrap" id="previewWrap">
+      <div class="preview-header">
+        <span id="previewName">Seçilen görüntü</span>
+        <button class="preview-clear" onclick="resetAll()">✕ Kaldır</button>
+      </div>
+      <img class="preview-img" id="previewImg" src="" alt="Önizleme" />
+    </div>
+
+    <div class="action-row">
+      <button class="btn-analyze" id="analyzeBtn" disabled onclick="analyze()">
+        🔬 Analizi Başlat
+      </button>
+      <button class="btn-reset" onclick="resetAll()">Sıfırla</button>
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <span>SIFT analizi çalışıyor…</span>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-card" id="resultCard">
+      <div class="result-status" id="resultStatus">
+        <span class="status-icon" id="statusIcon"></span>
+        <div class="status-text" id="statusText">
+          <h3 id="statusTitle"></h3>
+          <p id="statusMsg"></p>
+        </div>
+        <span class="match-badge" id="matchBadge"></span>
+      </div>
+      <div class="result-images" id="resultImages"></div>
+      <div class="result-error" id="resultError" style="display:none"></div>
+    </div>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const previewName = document.getElementById('previewName');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const loader = document.getElementById('loader');
+    const resultCard = document.getElementById('resultCard');
+
+    let selectedFile = null;
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) loadFile(fileInput.files[0]);
+    });
+
+    ['dragover', 'dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        if (evt === 'dragover') dropZone.classList.add('drag-over');
+        else dropZone.classList.remove('drag-over');
+        if (evt === 'drop' && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+      });
+    });
+
+    function loadFile(file) {
+      selectedFile = file;
+      previewName.textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB)';
+      const reader = new FileReader();
+      reader.onload = e => { previewImg.src = e.target.result; };
+      reader.readAsDataURL(file);
+      previewWrap.classList.add('visible');
+      analyzeBtn.disabled = false;
+      resultCard.classList.remove('visible');
+    }
+
+    function resetAll() {
+      selectedFile = null;
+      fileInput.value = '';
+      previewWrap.classList.remove('visible');
+      previewImg.src = '';
+      analyzeBtn.disabled = true;
+      resultCard.classList.remove('visible');
+      loader.classList.remove('visible');
+    }
+
+    async function analyze() {
+      if (!selectedFile) return;
+      analyzeBtn.disabled = true;
+      loader.classList.add('visible');
+      resultCard.classList.remove('visible');
+
+      const form = new FormData();
+      form.append('image', selectedFile);
+
+      try {
+        const res = await fetch('/api/algorithm', { method: 'POST', body: form });
+        const data = await res.json();
+
+        loader.classList.remove('visible');
+        showResult(data);
+      } catch (err) {
+        loader.classList.remove('visible');
+        showError('Bağlantı hatası: ' + err.message);
+      } finally {
+        analyzeBtn.disabled = false;
+      }
+    }
+
+    function showResult(data) {
+      resultCard.classList.add('visible');
+      const statusEl = document.getElementById('resultStatus');
+      const iconEl = document.getElementById('statusIcon');
+      const textEl = document.getElementById('statusText');
+      const titleEl = document.getElementById('statusTitle');
+      const msgEl = document.getElementById('statusMsg');
+      const badgeEl = document.getElementById('matchBadge');
+      const imagesEl = document.getElementById('resultImages');
+      const errorEl = document.getElementById('resultError');
+
+      if (data.error) {
+        showError(data.error); return;
+      }
+
+      errorEl.style.display = 'none';
+      statusEl.className = 'result-status ' + (data.is_fake ? 'fake' : 'real');
+      iconEl.textContent = data.is_fake ? '⚠️' : '✅';
+      textEl.className = 'status-text ' + (data.is_fake ? 'fake' : 'real');
+      titleEl.textContent = data.is_fake ? 'Sahtecilik Tespit Edildi!' : 'Görüntü Orijinal Görünüyor';
+      msgEl.textContent = data.message;
+      badgeEl.textContent = data.match_count + ' eşleşme';
+      badgeEl.className = 'match-badge ' + (data.is_fake ? 'fake' : 'real');
+
+      imagesEl.innerHTML = '';
+      imagesEl.className = data.is_fake ? 'result-images' : 'result-images single';
+
+      const panel0 = makeImgPanel('Orijinal Görüntü', previewImg.src);
+      imagesEl.appendChild(panel0);
+
+      if (data.is_fake && data.result_image) {
+        const panel1 = makeImgPanel('SIFT Eşleşme Analizi', 'data:image/jpeg;base64,' + data.result_image);
+        imagesEl.appendChild(panel1);
+      }
+    }
+
+    function makeImgPanel(label, src) {
+      const div = document.createElement('div');
+      div.className = 'img-panel';
+      div.innerHTML = `<div class="img-panel-header">${label}</div><img src="${src}" alt="${label}" />`;
+      return div;
+    }
+
+    function showError(msg) {
+      resultCard.classList.add('visible');
+      document.getElementById('resultStatus').className = 'result-status error';
+      document.getElementById('statusIcon').textContent = '❌';
+      document.getElementById('statusText').className = 'status-text error';
+      document.getElementById('statusTitle').textContent = 'Hata';
+      document.getElementById('statusMsg').textContent = msg;
+      document.getElementById('matchBadge').textContent = '';
+      document.getElementById('resultImages').innerHTML = '';
+      document.getElementById('resultError').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

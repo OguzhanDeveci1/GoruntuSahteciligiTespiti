@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Görüntü Sahteciliği Tespiti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --accent-algo: #6c63ff;
+      --accent-ai:   #00d4aa;
+      --bg-dark:     #060912;
+      --surface:     rgba(255,255,255,0.04);
+      --border:      rgba(255,255,255,0.08);
+      --text-primary: #f0f4ff;
+      --text-muted:   rgba(240,244,255,0.5);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(108,99,255,.18) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 80% at 80% 80%, rgba(0,212,170,.14) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 50% at 50% 50%, rgba(15,18,40,1) 0%, var(--bg-dark) 100%);
+    }
+
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(90px); opacity: .35;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: var(--accent-algo); top: -120px; left: -80px; animation-delay: 0s; }
+    .orb-2 { width: 420px; height: 420px; background: var(--accent-ai);   bottom: -80px; right: -60px; animation-delay: -6s; }
+    .orb-3 { width: 300px; height: 300px; background: #ff6b9d; top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -12s; opacity: .12; }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(40px, 30px) scale(1.05); }
+      100% { transform: translate(-20px, 50px) scale(.97); }
+    }
+
+    /* ── Grid lines ── */
+    .grid-lines {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px 24px;
+    }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,.15);
+      border: 1px solid rgba(108,99,255,.35);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; color: #a09bff;
+      margin-bottom: 28px;
+      animation: fadeDown .7s ease both;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-algo); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(108,99,255,.6)} 50%{box-shadow:0 0 0 6px rgba(108,99,255,0)} }
+
+    /* ── Heading ── */
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      letter-spacing: -.02em;
+      animation: fadeDown .7s .1s ease both;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent-algo) 0%, var(--accent-ai) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      text-align: center; max-width: 560px; line-height: 1.7;
+      animation: fadeDown .7s .2s ease both;
+    }
+
+    /* ── Cards row ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      width: 100%; max-width: 780px;
+      margin-top: 60px;
+      animation: fadeUp .7s .35s ease both;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 36px 40px;
+      text-decoration: none; color: inherit;
+      overflow: hidden;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+      cursor: pointer;
+    }
+    .card::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: inherit;
+      background: var(--card-glow);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card:hover::before { opacity: 1; }
+
+    .card-algo {
+      --card-glow: radial-gradient(circle at 30% 30%, rgba(108,99,255,.12) 0%, transparent 70%);
+    }
+    .card-algo:hover { border-color: rgba(108,99,255,.5); box-shadow: 0 20px 60px rgba(108,99,255,.2); }
+
+    .card-ai {
+      --card-glow: radial-gradient(circle at 70% 30%, rgba(0,212,170,.12) 0%, transparent 70%);
+    }
+    .card-ai:hover { border-color: rgba(0,212,170,.5); box-shadow: 0 20px 60px rgba(0,212,170,.2); }
+
+    /* Icon */
+    .card-icon {
+      width: 64px; height: 64px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px; font-size: 28px;
+      position: relative;
+    }
+    .card-algo .card-icon { background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.3); }
+    .card-ai   .card-icon { background: rgba(0,212,170,.12);  border: 1px solid rgba(0,212,170,.3); }
+
+    .card-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .card-algo .card-tag { color: var(--accent-algo); }
+    .card-ai   .card-tag { color: var(--accent-ai); }
+
+    .card-title {
+      font-size: 1.45rem; font-weight: 800; line-height: 1.25; margin-bottom: 14px;
+    }
+
+    .card-desc {
+      font-size: .93rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 32px;
+    }
+
+    .card-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 26px; border-radius: 12px;
+      font-size: .9rem; font-weight: 700; letter-spacing: .3px;
+      transition: gap .25s ease, opacity .25s ease;
+    }
+    .card-algo .card-btn { background: linear-gradient(135deg, #6c63ff, #9d75ff); color: #fff; }
+    .card-ai   .card-btn { background: linear-gradient(135deg, #00d4aa, #00b4d8); color: #fff; }
+
+    .card:hover .card-btn { gap: 16px; }
+
+    /* Arrow */
+    .arrow { font-size: 1.1rem; transition: transform .25s ease; }
+    .card:hover .arrow { transform: translateX(4px); }
+
+    /* Feature pills */
+    .card-features {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
+    }
+    .pill {
+      font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px;
+    }
+    .card-algo .pill { background: rgba(108,99,255,.12); color: #a09bff; border: 1px solid rgba(108,99,255,.2); }
+    .card-ai   .pill { background: rgba(0,212,170,.10);  color: #00d4aa; border: 1px solid rgba(0,212,170,.2); }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: flex; align-items: center; gap: 32px;
+      margin-top: 56px;
+      padding: 20px 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-val { font-size: 1.4rem; font-weight: 800; }
+    .stat-lbl { font-size: .75rem; color: var(--text-muted); margin-top: 2px; letter-spacing: .5px; }
+    .stat-divider { width: 1px; height: 36px; background: var(--border); }
+    .stat-val.algo { color: var(--accent-algo); }
+    .stat-val.ai   { color: var(--accent-ai); }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 52px;
+      font-size: .8rem; color: var(--text-muted);
+      text-align: center; letter-spacing: .4px;
+      animation: fadeUp .7s .6s ease both;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Ripple on click ── */
+    .ripple-wrap { overflow: hidden; }
+    .ripple {
+      position: absolute; border-radius: 50%;
+      transform: scale(0); animation: ripple-anim .5s linear;
+      background: rgba(255,255,255,.08); pointer-events: none;
+    }
+    @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; gap: 16px; }
+      .stat-divider { width: 40px; height: 1px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-lines"></div>
+
+  <div class="wrapper">
+
+    <!-- Badge -->
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Görüntü Analiz Sistemi &nbsp;v1.0
+    </div>
+
+    <!-- Heading -->
+    <h1 class="hero-title">
+      Görüntü Sahteciliği<br />
+      <span>Tespiti</span>
+    </h1>
+    <p class="hero-sub">
+      Yüklediğiniz görüntüleri klasik bilgisayarlı görme algoritmaları veya
+      derin öğrenme tabanlı yapay zeka ile analiz edin.
+    </p>
+
+    <!-- Cards -->
+    <div class="cards">
+
+      <!-- Algoritma Kartı -->
+      <a class="card card-algo ripple-wrap" href="/algorithm">
+        <div class="card-icon">🔬</div>
+        <div class="card-tag">Klasik Yöntem</div>
+        <div class="card-title">Algoritma ile<br />Tespit</div>
+        <div class="card-features">
+          <span class="pill">SIFT</span>
+          <span class="pill">RANSAC</span>
+          <span class="pill">Copy-Move</span>
+          <span class="pill">FLANN</span>
+        </div>
+        <div class="card-desc">
+          SIFT + RANSAC tabanlı Copy-Move sahtecilik tespiti. Görüntü içindeki
+          kopyalanmış ve yerinden edilmiş bölgeleri geometrik tutarlılık
+          analizi ile tespit eder.
+        </div>
+        <div class="card-btn">
+          Algoritmayı Başlat <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <!-- Yapay Zeka Kartı -->
+      <a class="card card-ai ripple-wrap" href="/ai">
+        <div class="card-icon">🤖</div>
+        <div class="card-tag">Derin Öğrenme</div>
+        <div class="card-title">Yapay Zeka ile<br />Tespit</div>
+        <div class="card-features">
+          <span class="pill">CNN-LSTM</span>
+          <span class="pill">Keras</span>
+          <span class="pill">TensorFlow</span>
+        </div>
+        <div class="card-desc">
+          CNN-LSTM derin öğrenme mimarisi ile eğitilmiş model. Görüntüyü
+          piksel düzeyinde analiz ederek sahte olup olmadığını yüksek
+          doğruluk ile sınıflandırır.
+        </div>
+        <div class="card-btn">
+          Yapay Zekayı Başlat <span class="arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val algo">SIFT</div>
+        <div class="stat-lbl">Algoritma</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-val ai">CNN-LSTM</div>
+        <div class="stat-lbl">AI Modeli</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-val" style="color:#f0f4ff">2</div>
+        <div class="stat-lbl">Tespit Yöntemi</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-val" style="color:#f0f4ff">16 MB</div>
+        <div class="stat-lbl">Max. Görüntü</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Görüntü Sahteciliği Tespiti &mdash; Yazılım Proje Yönetimi &copy; 2025
+    </div>
+
+  </div>
+
+  <script>
+    // Ripple effect on cards
+    document.querySelectorAll('.ripple-wrap').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 2;
+        r.style.cssText = `width:${size}px;height:${size}px;top:${e.clientY - rect.top - size/2}px;left:${e.clientX - rect.left - size/2}px`;
+        this.appendChild(r);
+        r.addEventListener('animationend', () => r.remove());
+      });
+    });
+  </script>
+</body>
+</html>
