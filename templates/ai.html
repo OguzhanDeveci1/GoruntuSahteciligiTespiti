@@ -51,6 +51,11 @@
       color: var(--accent); border-radius: 100px;
       padding: 4px 14px; font-size: 11px; font-weight: 700; letter-spacing: .8px;
     }
+    .nav-badge-lstm {
+      background: rgba(80,160,255,.12); border: 1px solid rgba(80,160,255,.3);
+      color: #50a0ff; border-radius: 100px;
+      padding: 4px 14px; font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    }
 
     .model-alert {
       display: flex; align-items: center; gap: 14px;
@@ -116,33 +121,98 @@
     .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(0,212,170,.3); border-top-color: var(--accent); animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Result */
-    .result-card { display: none; margin-top: 36px; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+    /* ── Sonuç kartı ── */
+    .result-card {
+      display: none; margin-top: 40px;
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      animation: fadeUp .4s ease both;
+    }
     .result-card.visible { display: block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
 
     .result-status { padding: 24px 28px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .result-status.fake { background: rgba(255,80,80,.08); border-bottom: 1px solid rgba(255,80,80,.2); }
+    .result-status.fake { background: rgba(255,60,60,.1); border-bottom: 1px solid rgba(255,60,60,.25); }
     .result-status.real { background: rgba(0,212,100,.08); border-bottom: 1px solid rgba(0,212,100,.2); }
     .result-status.error { background: rgba(255,150,0,.08); border-bottom: 1px solid rgba(255,150,0,.2); }
 
-    .status-icon { font-size: 2rem; }
-    .status-text h3 { font-size: 1.05rem; font-weight: 700; }
-    .status-text.fake h3 { color: #ff6060; }
+    .status-icon { font-size: 2.2rem; }
+    .status-text h3 { font-size: 1.1rem; font-weight: 800; }
+    .status-text.fake h3 { color: #ff5050; }
     .status-text.real h3 { color: #00d464; }
     .status-text.error h3 { color: #ff9600; }
-    .status-text p { font-size: .88rem; color: var(--muted); margin-top: 3px; }
+    .status-text p { font-size: .88rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
     /* Confidence bar */
-    .confidence-wrap { margin-left: auto; min-width: 180px; }
-    .conf-label { font-size: .75rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .conf-bar { height: 8px; border-radius: 100px; background: rgba(255,255,255,.08); overflow: hidden; }
-    .conf-fill { height: 100%; border-radius: 100px; transition: width .8s ease; }
-    .fake .conf-fill { background: linear-gradient(90deg, #ff6060, #ff3030); }
+    .confidence-wrap { margin-left: auto; min-width: 200px; }
+    .conf-label { font-size: .75rem; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .conf-pct { font-size: 1.1rem; font-weight: 800; }
+    .fake .conf-pct { color: #ff5050; }
+    .real .conf-pct { color: #00d464; }
+    .conf-bar { height: 10px; border-radius: 100px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .conf-fill { height: 100%; border-radius: 100px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+    .fake .conf-fill { background: linear-gradient(90deg, #ff6060, #ff2020); }
     .real .conf-fill { background: linear-gradient(90deg, #00d464, #00a040); }
 
-    .result-image-wrap { padding: 0; background: #0b0e1a; }
-    .result-image-wrap img { width: 100%; max-height: 400px; object-fit: contain; display: block; }
-    .result-image-label { padding: 12px 20px; background: var(--surface); font-size: .8rem; font-weight: 600; color: var(--muted); border-top: 1px solid var(--border); }
+    /* ── Görsel alanı ── */
+    .result-image-wrap { background: #07090f; }
+
+    .result-image-toolbar {
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .result-image-toolbar span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .toolbar-actions { display: flex; gap: 10px; }
+
+    .btn-tool {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; font-size: .8rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; font-family: inherit;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-tool:hover { border-color: rgba(0,212,170,.4); background: rgba(0,212,170,.06); }
+
+    /* Görsel — tam genişlik, kısıtlama yok */
+    .result-image-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      transition: opacity .3s;
+    }
+    .result-image-wrap img:hover { opacity: .92; }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,.92);
+      align-items: center; justify-content: center;
+      cursor: zoom-out;
+      animation: lbIn .2s ease;
+    }
+    .lightbox.open { display: flex; }
+    @keyframes lbIn { from{opacity:0} to{opacity:1} }
+
+    .lightbox img {
+      max-width: 95vw; max-height: 95vh;
+      object-fit: contain; border-radius: 8px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.7);
+      cursor: default;
+    }
+    .lb-close {
+      position: fixed; top: 20px; right: 24px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; cursor: pointer;
+      transition: background .2s;
+    }
+    .lb-close:hover { background: rgba(255,255,255,.22); }
   </style>
 </head>
 <body>
@@ -154,36 +224,55 @@
       <a class="nav-back" href="/">← Ana Sayfa</a>
       <span class="nav-title">/ AI Tespiti</span>
       <span class="nav-badge">CNN-LSTM</span>
+      <span class="nav-badge-lstm">LSTM</span>
     </nav>
 
     {% if model_loaded %}
     <div class="model-alert loaded">
       <span class="alert-icon">✅</span>
       <div class="alert-text">
-        <strong>Model Hazır</strong>
-        <span>CNN-LSTM modeli başarıyla yüklendi. Analiz için görüntü seçebilirsiniz.</span>
+        <strong>CNN-LSTM Modeli Hazır</strong>
+        <span>Hibrit CNN-LSTM modeli başarıyla yüklendi.</span>
       </div>
     </div>
     {% else %}
     <div class="model-alert">
       <span class="alert-icon">⚠️</span>
       <div class="alert-text">
-        <strong>Model Yüklenemedi</strong>
-        <span>models/best_cnn_lstm_model.keras dosyası bulunamadı. Analiz çalışmayabilir.</span>
+        <strong>CNN-LSTM Modeli Yüklenemedi</strong>
+        <span>models/best_cnn_lstm_model.keras dosyası bulunamadı.</span>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if lstm_model_loaded %}
+    <div class="model-alert loaded" style="margin-top:10px; border-color: rgba(80,160,255,.25); background: rgba(80,160,255,.06);">
+      <span class="alert-icon">✅</span>
+      <div class="alert-text">
+        <strong>LSTM Modeli Hazır</strong>
+        <span>Saf LSTM modeli başarıyla yüklendi. Isı haritası analizi aktif.</span>
+      </div>
+    </div>
+    {% else %}
+    <div class="model-alert" style="margin-top:10px;">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-text">
+        <strong>LSTM Modeli Yüklenemedi</strong>
+        <span>models/Lstm_forgery_detector_model.keras dosyası bulunamadı.</span>
       </div>
     </div>
     {% endif %}
 
     <header class="page-header">
       <h1>Yapay Zeka ile <span>Sahtecilik Tespiti</span></h1>
-      <p>CNN-LSTM derin öğrenme mimarisi görüntüyü piksel düzeyinde analiz ederek sahtecilik olasılığını hesaplar.</p>
+      <p>Görüntüye ELA (Error Level Analysis) filtresi uygulanır, model bu filtreyi okuyarak <strong>SAHTE / ORİJİNAL</strong> kararı üretir. Sonuçta orijinal resim, ELA filtresi ve sınıflandırma kararı yan yana gösterilir.</p>
     </header>
 
     <div class="upload-zone" id="dropZone">
       <input type="file" id="fileInput" accept="image/*" />
       <div class="upload-icon">🤖</div>
       <div class="upload-text">Görüntü sürükleyin veya tıklayın</div>
-      <div class="upload-sub">Model görüntüyü 128×128 boyutuna yeniden ölçekleyerek analiz eder</div>
+      <div class="upload-sub">ELA filtresi uygulanıp 224×224'e ölçeklenerek modele verilir</div>
       <div class="upload-types">
         <span class="type-pill">JPEG</span>
         <span class="type-pill">PNG</span>
@@ -207,10 +296,11 @@
       <button class="btn-reset" onclick="resetAll()">Sıfırla</button>
       <div class="loader" id="loader">
         <div class="spinner"></div>
-        <span>Model tahmin üretiyor…</span>
+        <span>ELA analizi + kayan pencere taraması çalışıyor…</span>
       </div>
     </div>
 
+    <!-- CNN-LSTM Sonuç Kartı -->
     <div class="result-card" id="resultCard">
       <div class="result-status" id="resultStatus">
         <span class="status-icon" id="statusIcon"></span>
@@ -221,7 +311,7 @@
         <div class="confidence-wrap" id="confWrap" style="display:none">
           <div class="conf-label">
             <span>Güven Skoru</span>
-            <span id="confPct"></span>
+            <span class="conf-pct" id="confPct"></span>
           </div>
           <div class="conf-bar">
             <div class="conf-fill" id="confFill" style="width:0%"></div>
@@ -229,21 +319,64 @@
         </div>
       </div>
       <div class="result-image-wrap" id="resultImageWrap" style="display:none">
-        <img id="resultImg" src="" alt="Sonuç" />
-        <div class="result-image-label">Analiz edilen görüntü</div>
+        <div class="result-image-toolbar">
+          <span>CNN-LSTM Analiz Sonucu</span>
+          <div class="toolbar-actions">
+            <button class="btn-tool" onclick="openLightbox('resultImg')">⛶ Tam Ekran</button>
+            <a class="btn-tool" id="downloadBtn" download="cnn_lstm_sonucu.jpg">⬇ İndir</a>
+          </div>
+        </div>
+        <img id="resultImg" src="" alt="CNN-LSTM Analiz Sonucu" onclick="openLightbox('resultImg')" />
+      </div>
+    </div>
+
+    <!-- LSTM Sonuç Kartı -->
+    <div class="result-card" id="lstmResultCard" style="margin-top:24px; border-color: rgba(80,160,255,.2);">
+      <div class="result-status" id="lstmResultStatus">
+        <span class="status-icon" id="lstmStatusIcon"></span>
+        <div class="status-text" id="lstmStatusText">
+          <h3 id="lstmStatusTitle"></h3>
+          <p id="lstmStatusMsg"></p>
+        </div>
+        <div class="confidence-wrap" id="lstmConfWrap" style="display:none">
+          <div class="conf-label">
+            <span>LSTM Güven Skoru</span>
+            <span class="conf-pct" id="lstmConfPct"></span>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-fill" id="lstmConfFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="result-image-wrap" id="lstmResultImageWrap" style="display:none">
+        <div class="result-image-toolbar">
+          <span>LSTM Analiz Sonucu — Isı Haritası</span>
+          <div class="toolbar-actions">
+            <button class="btn-tool" onclick="openLightbox('lstmResultImg')">⛶ Tam Ekran</button>
+            <a class="btn-tool" id="lstmDownloadBtn" download="lstm_sonucu.jpg">⬇ İndir</a>
+          </div>
+        </div>
+        <img id="lstmResultImg" src="" alt="LSTM Analiz Sonucu" onclick="openLightbox('lstmResultImg')" />
       </div>
     </div>
   </div>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Tam Ekran" onclick="event.stopPropagation()" />
+  </div>
+
   <script>
-    const dropZone = document.getElementById('dropZone');
-    const fileInput = document.getElementById('fileInput');
+    const dropZone    = document.getElementById('dropZone');
+    const fileInput   = document.getElementById('fileInput');
     const previewWrap = document.getElementById('previewWrap');
-    const previewImg = document.getElementById('previewImg');
+    const previewImg  = document.getElementById('previewImg');
     const previewName = document.getElementById('previewName');
-    const analyzeBtn = document.getElementById('analyzeBtn');
-    const loader = document.getElementById('loader');
-    const resultCard = document.getElementById('resultCard');
+    const analyzeBtn  = document.getElementById('analyzeBtn');
+    const loader      = document.getElementById('loader');
+    const resultCard  = document.getElementById('resultCard');
+    const lstmResultCard = document.getElementById('lstmResultCard');
 
     let selectedFile = null;
 
@@ -269,6 +402,7 @@
       previewWrap.classList.add('visible');
       analyzeBtn.disabled = false;
       resultCard.classList.remove('visible');
+      lstmResultCard.classList.remove('visible');
     }
 
     function resetAll() {
@@ -278,6 +412,7 @@
       previewImg.src = '';
       analyzeBtn.disabled = true;
       resultCard.classList.remove('visible');
+      lstmResultCard.classList.remove('visible');
       loader.classList.remove('visible');
     }
 
@@ -286,15 +421,20 @@
       analyzeBtn.disabled = true;
       loader.classList.add('visible');
       resultCard.classList.remove('visible');
+      lstmResultCard.classList.remove('visible');
 
-      const form = new FormData();
-      form.append('image', selectedFile);
+      const form1 = new FormData(); form1.append('image', selectedFile);
+      const form2 = new FormData(); form2.append('image', selectedFile);
 
       try {
-        const res = await fetch('/api/ai', { method: 'POST', body: form });
-        const data = await res.json();
+        const [res1, res2] = await Promise.all([
+          fetch('/api/ai',   { method: 'POST', body: form1 }),
+          fetch('/api/lstm', { method: 'POST', body: form2 }),
+        ]);
+        const [data1, data2] = await Promise.all([res1.json(), res2.json()]);
         loader.classList.remove('visible');
-        showResult(data);
+        showResult(data1);
+        showLstmResult(data2);
       } catch (err) {
         loader.classList.remove('visible');
         showError('Bağlantı hatası: ' + err.message);
@@ -303,49 +443,97 @@
       }
     }
 
-    function showResult(data) {
-      resultCard.classList.add('visible');
-      const statusEl = document.getElementById('resultStatus');
-      const iconEl = document.getElementById('statusIcon');
-      const textEl = document.getElementById('statusText');
-      const titleEl = document.getElementById('statusTitle');
-      const msgEl = document.getElementById('statusMsg');
-      const confWrap = document.getElementById('confWrap');
-      const confPct = document.getElementById('confPct');
-      const confFill = document.getElementById('confFill');
-      const imgWrap = document.getElementById('resultImageWrap');
-      const resultImg = document.getElementById('resultImg');
+    // ── Ortak yardımcı: kart doldur ─────────────────────────────────────────
+    function _fillCard(ids, data) {
+      const { card, statusEl, iconEl, textEl, titleEl, msgEl,
+              confWrap, confPct, confFill, imgWrap, imgEl, dlBtn } = ids;
 
-      if (data.error) { showError(data.error); return; }
+      card.classList.add('visible');
+      if (data.error) {
+        statusEl.className = 'result-status error';
+        iconEl.textContent = '❌';
+        textEl.className = 'status-text error';
+        titleEl.textContent = 'Hata';
+        msgEl.textContent = data.error;
+        confWrap.style.display = 'none';
+        imgWrap.style.display = 'none';
+        return;
+      }
 
       const cls = data.is_fake ? 'fake' : 'real';
       statusEl.className = 'result-status ' + cls;
-      iconEl.textContent = data.is_fake ? '⚠️' : '✅';
-      textEl.className = 'status-text ' + cls;
+      iconEl.textContent  = data.is_fake ? '⚠️' : '✅';
+      textEl.className    = 'status-text ' + cls;
       titleEl.textContent = data.is_fake ? 'Sahte Görüntü Tespit Edildi!' : 'Görüntü Orijinal';
-      msgEl.textContent = data.message;
+      msgEl.textContent   = data.message;
 
       const pct = Math.round(data.confidence * 100);
       confWrap.style.display = 'block';
-      confPct.textContent = pct + '%';
+      confPct.textContent    = pct + '%';
       setTimeout(() => { confFill.style.width = pct + '%'; }, 100);
 
       if (data.result_image) {
+        const src = 'data:image/jpeg;base64,' + data.result_image;
         imgWrap.style.display = 'block';
-        resultImg.src = 'data:image/jpeg;base64,' + data.result_image;
+        imgEl.src  = src;
+        dlBtn.href = src;
       }
     }
 
-    function showError(msg) {
-      resultCard.classList.add('visible');
-      document.getElementById('resultStatus').className = 'result-status error';
-      document.getElementById('statusIcon').textContent = '❌';
-      document.getElementById('statusText').className = 'status-text error';
-      document.getElementById('statusTitle').textContent = 'Hata';
-      document.getElementById('statusMsg').textContent = msg;
-      document.getElementById('confWrap').style.display = 'none';
-      document.getElementById('resultImageWrap').style.display = 'none';
+    function showResult(data) {
+      _fillCard({
+        card:      resultCard,
+        statusEl:  document.getElementById('resultStatus'),
+        iconEl:    document.getElementById('statusIcon'),
+        textEl:    document.getElementById('statusText'),
+        titleEl:   document.getElementById('statusTitle'),
+        msgEl:     document.getElementById('statusMsg'),
+        confWrap:  document.getElementById('confWrap'),
+        confPct:   document.getElementById('confPct'),
+        confFill:  document.getElementById('confFill'),
+        imgWrap:   document.getElementById('resultImageWrap'),
+        imgEl:     document.getElementById('resultImg'),
+        dlBtn:     document.getElementById('downloadBtn'),
+      }, data);
+      setTimeout(() => resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
     }
+
+    function showLstmResult(data) {
+      _fillCard({
+        card:      lstmResultCard,
+        statusEl:  document.getElementById('lstmResultStatus'),
+        iconEl:    document.getElementById('lstmStatusIcon'),
+        textEl:    document.getElementById('lstmStatusText'),
+        titleEl:   document.getElementById('lstmStatusTitle'),
+        msgEl:     document.getElementById('lstmStatusMsg'),
+        confWrap:  document.getElementById('lstmConfWrap'),
+        confPct:   document.getElementById('lstmConfPct'),
+        confFill:  document.getElementById('lstmConfFill'),
+        imgWrap:   document.getElementById('lstmResultImageWrap'),
+        imgEl:     document.getElementById('lstmResultImg'),
+        dlBtn:     document.getElementById('lstmDownloadBtn'),
+      }, data);
+    }
+
+    function showError(msg) {
+      showResult({ error: msg });
+      showLstmResult({ error: msg });
+    }
+
+    function openLightbox(imgId) {
+      const src = document.getElementById(imgId).src;
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
   </script>
 </body>
 </html>

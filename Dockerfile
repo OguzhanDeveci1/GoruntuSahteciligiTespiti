@@ -10,23 +10,25 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxrender1 \
     libgomp1 \
     libgl1 \
+    fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
-# Bağımlılıkları kopyala ve yükle (cache için önce)
+# Bağımlılıkları önce kopyala (Docker cache katmanı)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Uygulama dosyalarını kopyala
+# Uygulama dosyaları
 COPY app.py .
 COPY templates/ templates/
 COPY static/ static/
 
-# Model dizini (docker-compose volume ile bağlanacak)
-RUN mkdir -p models
+# Model — doğrudan image içine gömülür (volume mount gerekmiyor)
+COPY models/ models/
 
 EXPOSE 5000
 
 ENV FLASK_ENV=production
 ENV MODEL_PATH=/app/models/best_cnn_lstm_model.keras
+ENV LSTM_MODEL_PATH=/app/models/Lstm_forgery_detector_model.keras
 
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--timeout", "300", "app:app"]
