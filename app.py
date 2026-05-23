@@ -238,26 +238,26 @@ def _create_result_panel(pil_orig, ela_img, prediction, is_fake):
     return cv2.cvtColor(np.array(canvas), cv2.COLOR_RGB2BGR)
 
 
-# ── SIFT tespiti ──────────────────────────────────────────────────────────────
+# ── Copy-Move tespiti — genel (SIFT, ORB, AKAZE) ─────────────────────────────
 
-def run_sift_detection(img):
+def _run_copy_move(img, detector, norm):
+    """Colab'daki compare_algorithms mantığı: BFMatcher + Lowe 0.7 + RANSAC."""
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    sift = cv2.SIFT_create()
-    kp, des = sift.detectAndCompute(gray, None)
+    kp, des = detector.detectAndCompute(gray, None)
 
     if des is None or len(kp) < 10:
         return img, "Yeterli anahtar nokta bulunamadı.", 0, False
 
-    flann = cv2.FlannBasedMatcher(dict(algorithm=1, trees=5), dict(checks=50))
-    matches = flann.knnMatch(des, des, k=3)
+    bf = cv2.BFMatcher(norm)
+    matches = bf.knnMatch(des, des, k=3)
 
     points1, points2, good = [], [], []
     for m in matches:
         if len(m) < 3:
             continue
-        if m[1].distance < 0.6 * m[2].distance:
+        if m[1].distance < 0.7 * m[2].distance:
             p1, p2 = kp[m[1].queryIdx].pt, kp[m[1].trainIdx].pt
-            if np.linalg.norm(np.array(p1) - np.array(p2)) > 20:
+            if np.linalg.norm(np.array(p1) - np.array(p2)) > 15:
                 points1.append(p1); points2.append(p2); good.append(m[1])
 
     if len(points1) > 10:
@@ -274,6 +274,18 @@ def run_sift_detection(img):
                 return out, f"Sahtecilik Tespit Edildi! {len(finals)} eşleşen bölge bulundu.", len(finals), True
 
     return img, "Görüntü orijinal görünüyor. Kopyalanmış bölge bulunamadı.", len(good), False
+
+
+def run_sift_detection(img):
+    return _run_copy_move(img, cv2.SIFT_create(), cv2.NORM_L2)
+
+
+def run_orb_detection(img):
+    return _run_copy_move(img, cv2.ORB_create(nfeatures=5000), cv2.NORM_HAMMING)
+
+
+def run_akaze_detection(img):
+    return _run_copy_move(img, cv2.AKAZE_create(), cv2.NORM_HAMMING)
 
 
 # ── LSTM sonuç paneli (3 panel: Orijinal | ELA | Isı Haritası) ───────────────
@@ -491,16 +503,27 @@ def api_algorithm():
     if 'image' not in request.files or request.files['image'].filename == '':
         return jsonify({'error': 'Görüntü dosyası bulunamadı.'}), 400
     try:
-        img = decode_image(request.files['image'].read())
+        raw = request.files['image'].read()
+        img = decode_image(raw)
         if img is None:
             return jsonify({'error': 'Görüntü okunamadı.'}), 400
-        result_img, message, match_count, is_fake = run_sift_detection(img)
-        return jsonify({
-            'result_image': img_to_base64(result_img),
-            'message': message,
-            'match_count': match_count,
-            'is_fake': is_fake,
-        })
+
+        results = {}
+        for name, fn in [('SIFT', run_sift_detection),
+                          ('ORB',  run_orb_detection),
+                          ('AKAZE', run_akaze_detection)]:
+            try:
+                res_img, msg, count, fake = fn(img.copy())
+                results[name] = {
+                    'result_image': img_to_base64(res_img),
+                    'message':      msg,
+                    'match_count':  count,
+                    'is_fake':      fake,
+                }
+            except Exception as e:
+                results[name] = {'error': str(e)}
+
+        return jsonify({'algorithms': results})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
