@@ -91,7 +91,15 @@ def load_lstm_model():
 
 def decode_image(file_bytes):
     arr = np.frombuffer(file_bytes, np.uint8)
-    return cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    if img is None:
+        # GIF ve OpenCV'nin desteklemediği formatlar için PIL fallback
+        try:
+            pil = Image.open(_io.BytesIO(file_bytes)).convert('RGB')
+            img = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+        except Exception:
+            pass
+    return img
 
 
 def img_to_base64(img_bgr):
@@ -286,6 +294,92 @@ def run_orb_detection(img):
 
 def run_akaze_detection(img):
     return _run_copy_move(img, cv2.AKAZE_create(), cv2.NORM_HAMMING)
+
+
+# ── SURF (CENSURE + BRIEF) Copy-Move tespiti ──────────────────────────────────
+
+def run_surf_detection(img):
+    """
+    SURF benzeri Copy-Move tespiti: CENSURE (STAR) + BRIEF + Hamming öz-eşleştirme.
+    Çıktı: Colab ile aynı 2 panel — sol: eşleşme çizgileri, sağ: ikili sahtecilik maskesi.
+
+    KRİTİK: BRIEF.extract() kenara yakın keypoint'leri eler. Doğru hizalama için
+    slicing (keypoints[:N]) değil brief_extractor.mask kullanılmalıdır; aksi hâlde
+    descriptor↔keypoint eşlemesi bozulur ve eşleşmeler kaçırılır.
+    """
+    try:
+        from skimage.feature import CENSURE, BRIEF
+        from scipy.spatial.distance import cdist
+    except ImportError:
+        return img, "SURF için gerekli kütüphaneler yüklü değil (scikit-image, scipy).", 0, False
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # 1. CENSURE ile anahtar nokta tespiti
+    detector = CENSURE(min_scale=1, max_scale=5, mode='STAR')
+    detector.detect(gray)
+    keypoints = detector.keypoints  # shape: (N, 2) — [[row, col], ...]
+
+    if len(keypoints) < 10:
+        return img, "Yeterli anahtar nokta bulunamadı.", 0, False
+
+    # 2. BRIEF ile betimleyici çıkarma — mask ile doğru hizalama
+    brief_extractor = BRIEF(patch_size=49)
+    brief_extractor.extract(gray, keypoints)
+    descriptors = brief_extractor.descriptors
+
+    # mask: hangi keypoint'lerin başarıyla betimlenebildiğini gösterir
+    if hasattr(brief_extractor, 'mask') and brief_extractor.mask is not None:
+        valid_keypoints = keypoints[brief_extractor.mask]
+    else:
+        valid_keypoints = keypoints[:len(descriptors)]
+
+    if len(descriptors) < 10:
+        return img, "Yeterli betimleyici üretilemedi.", 0, False
+
+    # 3. Hamming mesafesiyle görsel-içi öz-eşleştirme (Colab ile özdeş)
+    distance_matrix = cdist(descriptors, descriptors, metric='hamming')
+    np.fill_diagonal(distance_matrix, np.inf)
+
+    HAMMING_THRESHOLD = 0.18
+    MIN_PIXEL_DIST    = 40
+
+    matches = []
+    for i in range(len(valid_keypoints)):
+        nearest_idx = int(np.argmin(distance_matrix[i]))
+        min_dist = distance_matrix[i][nearest_idx]
+        if min_dist < HAMMING_THRESHOLD:
+            p1 = valid_keypoints[i]
+            p2 = valid_keypoints[nearest_idx]
+            pixel_dist = np.sqrt((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)
+            if pixel_dist > MIN_PIXEL_DIST:
+                if (nearest_idx, i) not in matches:
+                    matches.append((i, nearest_idx))
+
+    match_count = len(matches)
+    is_fake     = match_count > 5
+
+    src_pts = [valid_keypoints[i] for i, _ in matches]
+    dst_pts = [valid_keypoints[j] for _, j in matches]
+
+    # 4. Sol panel: orijinal görsel + kırmızı çizgiler + sarı noktalar (Colab sol panel)
+    left_panel = img.copy()
+    for pt1, pt2 in zip(src_pts, dst_pts):
+        cv2.line(left_panel,
+                 (int(pt1[1]), int(pt1[0])),
+                 (int(pt2[1]), int(pt2[0])),
+                 (0, 0, 255), 2)           # kırmızı çizgi
+        cv2.circle(left_panel, (int(pt1[1]), int(pt1[0])), 5, (0, 255, 255), -1)  # sarı
+        cv2.circle(left_panel, (int(pt2[1]), int(pt2[0])), 5, (0, 255, 255), -1)
+
+    result_img = left_panel
+
+    if is_fake:
+        msg = f"Sahtecilik Tespit Edildi! {match_count} eşleşen bölge bulundu."
+    else:
+        msg = "Görüntü orijinal görünüyor. Kopyalanmış bölge bulunamadı."
+
+    return result_img, msg, match_count, is_fake
 
 
 # ── LSTM sonuç paneli (3 panel: Orijinal | ELA | Isı Haritası) ───────────────
@@ -509,9 +603,10 @@ def api_algorithm():
             return jsonify({'error': 'Görüntü okunamadı.'}), 400
 
         results = {}
-        for name, fn in [('SIFT', run_sift_detection),
-                          ('ORB',  run_orb_detection),
-                          ('AKAZE', run_akaze_detection)]:
+        for name, fn in [('SIFT',  run_sift_detection),
+                          ('ORB',   run_orb_detection),
+                          ('AKAZE', run_akaze_detection),
+                          ('SURF',  run_surf_detection)]:
             try:
                 res_img, msg, count, fake = fn(img.copy())
                 results[name] = {

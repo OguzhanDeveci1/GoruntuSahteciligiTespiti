@@ -32,7 +32,7 @@
       background-size: 60px 60px;
     }
 
-    .page { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 40px 24px 80px; }
+    .page { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 40px 24px 80px; }
 
     .nav { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
     .nav-back {
@@ -104,11 +104,12 @@
     .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(108,99,255,.3); border-top-color: var(--accent); animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── Sonuç grid: 3 kart yan yana ── */
+    /* ── Sonuç grid: 2×2 ── */
     .results-grid {
       display: none; margin-top: 40px;
-      display: none; gap: 20px;
-      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: start;
     }
     .results-grid.visible { display: grid; }
     @media (max-width: 760px) { .results-grid { grid-template-columns: 1fr; } }
@@ -122,6 +123,7 @@
     @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
     .algo-card:nth-child(2) { animation-delay: .08s; }
     .algo-card:nth-child(3) { animation-delay: .16s; }
+    .algo-card:nth-child(4) { animation-delay: .24s; }
 
     .algo-header {
       padding: 14px 18px;
@@ -158,7 +160,7 @@
     .fake .match-pill { background: rgba(255,80,80,.15); color: #ff6060; border: 1px solid rgba(255,80,80,.3); }
     .real .match-pill { background: rgba(0,212,100,.12); color: #00d464; border: 1px solid rgba(0,212,100,.3); }
 
-    .algo-img-wrap { background: #07090f; flex: 1; }
+    .algo-img-wrap { background: #07090f; }
     .algo-img-toolbar {
       padding: 10px 14px; background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -211,12 +213,13 @@
         <span class="nav-badge">SIFT</span>
         <span class="nav-badge">ORB</span>
         <span class="nav-badge">AKAZE</span>
+        <span class="nav-badge">SURF</span>
       </div>
     </nav>
 
     <header class="page-header">
       <h1>Algoritma ile <span>Sahtecilik Tespiti</span></h1>
-      <p>SIFT, ORB ve AKAZE algoritmalarının her biri anahtar nokta eşleştirme + RANSAC geometrik doğrulama yöntemiyle Copy-Move manipülasyonlarını ayrı ayrı analiz eder.</p>
+      <p>SIFT, ORB, AKAZE ve SURF algoritmalarının her biri anahtar nokta eşleştirme yöntemiyle Copy-Move manipülasyonlarını ayrı ayrı analiz eder. SIFT/ORB/AKAZE için RANSAC geometrik doğrulama, SURF için CENSURE+BRIEF+Hamming eşleştirme kullanılır.</p>
     </header>
 
     <div class="upload-zone" id="dropZone">
@@ -227,8 +230,10 @@
       <div class="upload-types">
         <span class="type-pill">JPEG</span>
         <span class="type-pill">PNG</span>
+        <span class="type-pill">GIF</span>
         <span class="type-pill">BMP</span>
         <span class="type-pill">TIFF</span>
+        <span class="type-pill">WEBP</span>
       </div>
     </div>
 
@@ -242,12 +247,12 @@
 
     <div class="action-row">
       <button class="btn-analyze" id="analyzeBtn" disabled onclick="analyze()">
-        🔬 3 Algoritmayı Başlat
+        🔬 4 Algoritmayı Başlat
       </button>
       <button class="btn-reset" onclick="resetAll()">Sıfırla</button>
       <div class="loader" id="loader">
         <div class="spinner"></div>
-        <span>SIFT · ORB · AKAZE analizi çalışıyor…</span>
+        <span>SIFT · ORB · AKAZE · SURF analizi çalışıyor…</span>
       </div>
     </div>
 
@@ -319,6 +324,29 @@
             <button class="btn-zoom" onclick="openLightbox('img-AKAZE')">⛶ Büyüt</button>
           </div>
           <img id="img-AKAZE" src="" alt="AKAZE Sonucu" onclick="openLightbox('img-AKAZE')" />
+        </div>
+      </div>
+
+      <!-- SURF -->
+      <div class="algo-card" id="card-SURF">
+        <div class="algo-header">
+          <span class="algo-name">SURF</span>
+          <span class="algo-desc">CENSURE-STAR + BRIEF (Hamming)</span>
+        </div>
+        <div class="algo-status" id="status-SURF">
+          <span class="algo-icon" id="icon-SURF"></span>
+          <div class="algo-info">
+            <div class="algo-verdict" id="verdict-SURF"></div>
+            <div class="algo-msg" id="msg-SURF"></div>
+          </div>
+          <span class="match-pill" id="pill-SURF"></span>
+        </div>
+        <div class="algo-img-wrap" id="imgwrap-SURF" style="display:none">
+          <div class="algo-img-toolbar">
+            <span id="imglabel-SURF">Eşleşme Analizi</span>
+            <button class="btn-zoom" onclick="openLightbox('img-SURF')">⛶ Büyüt</button>
+          </div>
+          <img id="img-SURF" src="" alt="SURF Sonucu" onclick="openLightbox('img-SURF')" />
         </div>
       </div>
     </div>
@@ -404,7 +432,7 @@
     }
 
     function fillAllCards(algorithms) {
-      ['SIFT', 'ORB', 'AKAZE'].forEach(name => {
+      ['SIFT', 'ORB', 'AKAZE', 'SURF'].forEach(name => {
         const d = algorithms[name];
         const statusEl  = document.getElementById('status-' + name);
         const iconEl    = document.getElementById('icon-' + name);
@@ -446,7 +474,7 @@
     }
 
     function showGlobalError(msg) {
-      ['SIFT', 'ORB', 'AKAZE'].forEach(name => {
+      ['SIFT', 'ORB', 'AKAZE', 'SURF'].forEach(name => {
         document.getElementById('status-' + name).className = 'algo-status error';
         document.getElementById('icon-' + name).textContent = '❌';
         document.getElementById('verdict-' + name).textContent = 'Hata';
