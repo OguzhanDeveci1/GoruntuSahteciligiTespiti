@@ -1,0 +1,548 @@
+\doxysection{surfalgoritması Namespace Reference}
+\hypertarget{namespacesurfalgoritmas_xC4_xB1}{}\label{namespacesurfalgoritmas_xC4_xB1}\index{surfalgoritması@{surfalgoritması}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a626ecf51baa1d31909035dcf17fe4e12}{surf\+\_\+detector}} = CENSURE(min\+\_\+scale=1, max\+\_\+scale=4, mode=\textquotesingle{}STAR\textquotesingle{})
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a27dc1e2ffec3fe21605368eca7ec529f}{current\+\_\+dir}} = os.\+listdir(\textquotesingle{}.\textquotesingle{})
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ac3034ee890420435fb506191f7c671fa}{image\+\_\+paths}} = glob.\+glob("{}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.jpg"{}, recursive=True) + glob.\+glob("{}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.png"{}, recursive=True)
+\item 
+str \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ad6d54851bcb68e3647012a650f3ceacc}{extract\+\_\+path}} = \textquotesingle{}./\+micc\+\_\+data\textquotesingle{}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}{all\+\_\+images}} = glob.\+glob("{}./\+micc\+\_\+data/\+\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.jpg"{}, recursive=True) + glob.\+glob("{}./\+micc\+\_\+data/\+\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.png"{}, recursive=True)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a1cfbee3f35d56196942a2231b34b1f86}{sample\+\_\+image\+\_\+path}} = next((img for img in \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}{all\+\_\+images}} if "{}tamp"{} in img.\+lower()), \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}{all\+\_\+images}}\+[0]\+)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}{img\+\_\+bgr}} = cv2.\+imread(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a1cfbee3f35d56196942a2231b34b1f86}{sample\+\_\+image\+\_\+path}})
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a38a5ddec8403befd11f5912e9a8d1737}{img\+\_\+rgb}} = cv2.\+cvt\+Color(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}{img\+\_\+bgr}}, cv2.\+COLOR\+\_\+\+BGR2\+RGB)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_af6cef6dbd88a4e977c4e59cfa069922f}{img\+\_\+gray}} = cv2.\+cvt\+Color(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}{img\+\_\+bgr}}, cv2.\+COLOR\+\_\+\+BGR2\+GRAY)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a639b7318bb9b7a4c348306f706d1cd3d}{detector}} = CENSURE(min\+\_\+scale=1, max\+\_\+scale=5, mode=\textquotesingle{}STAR\textquotesingle{})
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aa4ac2e5e8ff8e10d445f8a53fc773253}{keypoints}} = detector.\+keypoints
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aa3911fcc1304a005d0776568a2d3445e}{figsize}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a98d052404584d47f1ed5487b4935673e}{c}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_af1a5e26cb3fd6dc6ac8774bb572cd6be}{s}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5639ee859f8c1af9b485f398b7a9760f}{marker}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5d9f513dfa24a741664ef2060d8d3de8}{alpha}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ab5b03a9cd45b648d567e60eb9f00d335}{label}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a324032cf65b4db502d7d99ee823c9b67}{brief\+\_\+extractor}} = BRIEF(patch\+\_\+size=49)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}} = brief\+\_\+extractor.\+descriptors
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}{valid\+\_\+keypoints}} = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aa4ac2e5e8ff8e10d445f8a53fc773253}{keypoints}}\+[:\+len(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}})]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}{distance\+\_\+matrix}} = cdist(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}}, \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}}, metric=\textquotesingle{}hamming\textquotesingle{})
+\item 
+float \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7e24caa2c5cfbe12451d5e8853634bff}{HAMMING\+\_\+\+THRESHOLD}} = 0.\+18
+\item 
+int \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0960b1a45754d652c223b8801936e608}{MIN\+\_\+\+PIXEL\+\_\+\+DIST}} = 40
+\item 
+list \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ab4cbf9fa6c35a2378fb61b983f32ef45}{matches}} = \+[$\,$]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}{nearest\+\_\+idx}} = np.\+argmin(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}{distance\+\_\+matrix}}\+[i]\+)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ac5dab75bd909412a47c9a28fae89fc36}{min\+\_\+dist}} = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}{distance\+\_\+matrix}}\+[i]\+\+[\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}{nearest\+\_\+idx}}]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}{p1}} = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}{valid\+\_\+keypoints}}\+[i]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}{p2}} = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}{valid\+\_\+keypoints}}\+[\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}{nearest\+\_\+idx}}]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a436cc1759af209d222eb19d23a64f854}{pixel\+\_\+dist}} = np.\+sqrt((\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}{p1}}\+[0]\+ -\/ \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}{p2}}\+[0]\+)\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}2 + (\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}{p1}}\+[1]\+ -\/ \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}{p2}}\+[1]\+)\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}2)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a41347c44ab53cb3ebd90add6c9d23a75}{linewidth}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aadacdd6d4458fe65a6cdfbddebaa321b}{color}}
+\item 
+list \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a4d5616a21c3e78f549a95f018aa0e5ca}{src\+\_\+pts}} = \+[$\,$]\+
+\item 
+list \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aca49bb5f4f578bdfdb02b882f66e4974}{dst\+\_\+pts}} = \+[$\,$]\+
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_abf4f3858d107264ff4507183d3e2c626}{mask\+\_\+image}} = np.\+zeros(img\+\_\+gray.\+shape, dtype=np.\+uint8)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_adc236e00a32edc06128ef5aea37b6a8c}{mask\+\_\+blurred}} = cv2.\+Gaussian\+Blur(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_abf4f3858d107264ff4507183d3e2c626}{mask\+\_\+image}}, (15, 15), 0)
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aee546b2bc431e41a0c39a319484072a2}{\+\_\+}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a570bee4b5f3a77ecbd1e6ef5f8e03cf0}{final\+\_\+mask}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afc0cdd87eb96abba08b9c5111b4f030d}{fig}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_af2d353d9723871992e522e803aadf2e1}{axes}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a083ff919785e344f926153228dded6a7}{fontsize}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a29ef97b926b64e2a2a820a41d55da505}{cmap}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_ae70c54ce1a92d2f1941ef522462c951a}{fontweight}}
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_acc29b06bdfa91267cf5d90dc28da117d}{uploaded}} = files.\+upload()
+\item 
+\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0a5bd89acb94dd6171c405349cd4f0c7}{uploaded\+\_\+file\+\_\+name}} = list(uploaded.\+keys())\+[0]\+
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}SurfAlgoritması.ipynb
+
+Automatically generated by Colab.
+
+Original file is located at
+    https://colab.research.google.com/drive/1mCfKsMMA64xOEbXycyMQrbn2WDJQpNPv
+\end{DoxyVerb}
+ 
+
+\label{namespacesurfalgoritmas_xC4_xB1_doc-var-members}
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aee546b2bc431e41a0c39a319484072a2}\index{surfalgoritması@{surfalgoritması}!\_@{\_}}
+\index{\_@{\_}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{\_}{\_}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aee546b2bc431e41a0c39a319484072a2} 
+surfalgoritması.\+\_\+\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00223}{223}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}\index{surfalgoritması@{surfalgoritması}!all\_images@{all\_images}}
+\index{all\_images@{all\_images}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{all\_images}{all\_images}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd} 
+surfalgoritması.\+all\+\_\+images = glob.\+glob("{}./\+micc\+\_\+data/\+\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.jpg"{}, recursive=True) + glob.\+glob("{}./\+micc\+\_\+data/\+\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.png"{}, recursive=True)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00084}{84}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a5d9f513dfa24a741664ef2060d8d3de8}\index{surfalgoritması@{surfalgoritması}!alpha@{alpha}}
+\index{alpha@{alpha}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{alpha}{alpha}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a5d9f513dfa24a741664ef2060d8d3de8} 
+surfalgoritması.\+alpha}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00108}{108}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_af2d353d9723871992e522e803aadf2e1}\index{surfalgoritması@{surfalgoritması}!axes@{axes}}
+\index{axes@{axes}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{axes}{axes}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_af2d353d9723871992e522e803aadf2e1} 
+surfalgoritması.\+axes}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00226}{226}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a324032cf65b4db502d7d99ee823c9b67}\index{surfalgoritması@{surfalgoritması}!brief\_extractor@{brief\_extractor}}
+\index{brief\_extractor@{brief\_extractor}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{brief\_extractor}{brief\_extractor}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a324032cf65b4db502d7d99ee823c9b67} 
+surfalgoritması.\+brief\+\_\+extractor = BRIEF(patch\+\_\+size=49)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00118}{118}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a98d052404584d47f1ed5487b4935673e}\index{surfalgoritması@{surfalgoritması}!c@{c}}
+\index{c@{c}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{c}{c}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a98d052404584d47f1ed5487b4935673e} 
+surfalgoritması.\+c}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00108}{108}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a29ef97b926b64e2a2a820a41d55da505}\index{surfalgoritması@{surfalgoritması}!cmap@{cmap}}
+\index{cmap@{cmap}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{cmap}{cmap}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a29ef97b926b64e2a2a820a41d55da505} 
+surfalgoritması.\+cmap}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00237}{237}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aadacdd6d4458fe65a6cdfbddebaa321b}\index{surfalgoritması@{surfalgoritması}!color@{color}}
+\index{color@{color}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{color}{color}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aadacdd6d4458fe65a6cdfbddebaa321b} 
+surfalgoritması.\+color}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00190}{190}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a27dc1e2ffec3fe21605368eca7ec529f}\index{surfalgoritması@{surfalgoritması}!current\_dir@{current\_dir}}
+\index{current\_dir@{current\_dir}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{current\_dir}{current\_dir}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a27dc1e2ffec3fe21605368eca7ec529f} 
+surfalgoritması.\+current\+\_\+dir = os.\+listdir(\textquotesingle{}.\textquotesingle{})}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00024}{24}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}\index{surfalgoritması@{surfalgoritması}!descriptors@{descriptors}}
+\index{descriptors@{descriptors}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{descriptors}{descriptors}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded} 
+surfalgoritması.\+descriptors = brief\+\_\+extractor.\+descriptors}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00126}{126}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a639b7318bb9b7a4c348306f706d1cd3d}\index{surfalgoritması@{surfalgoritması}!detector@{detector}}
+\index{detector@{detector}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{detector}{detector}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a639b7318bb9b7a4c348306f706d1cd3d} 
+surfalgoritması.\+detector = CENSURE(min\+\_\+scale=1, max\+\_\+scale=5, mode=\textquotesingle{}STAR\textquotesingle{})}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00096}{96}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}\index{surfalgoritması@{surfalgoritması}!distance\_matrix@{distance\_matrix}}
+\index{distance\_matrix@{distance\_matrix}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{distance\_matrix}{distance\_matrix}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047} 
+surfalgoritması.\+distance\+\_\+matrix = cdist(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}}, \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}}, metric=\textquotesingle{}hamming\textquotesingle{})}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00149}{149}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aca49bb5f4f578bdfdb02b882f66e4974}\index{surfalgoritması@{surfalgoritması}!dst\_pts@{dst\_pts}}
+\index{dst\_pts@{dst\_pts}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{dst\_pts}{dst\_pts}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aca49bb5f4f578bdfdb02b882f66e4974} 
+list dst\+\_\+pts = \+[$\,$]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00202}{202}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ad6d54851bcb68e3647012a650f3ceacc}\index{surfalgoritması@{surfalgoritması}!extract\_path@{extract\_path}}
+\index{extract\_path@{extract\_path}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{extract\_path}{extract\_path}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ad6d54851bcb68e3647012a650f3ceacc} 
+str surfalgoritması.\+extract\+\_\+path = \textquotesingle{}./\+micc\+\_\+data\textquotesingle{}}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00053}{53}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_afc0cdd87eb96abba08b9c5111b4f030d}\index{surfalgoritması@{surfalgoritması}!fig@{fig}}
+\index{fig@{fig}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{fig}{fig}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_afc0cdd87eb96abba08b9c5111b4f030d} 
+surfalgoritması.\+fig}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00226}{226}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aa3911fcc1304a005d0776568a2d3445e}\index{surfalgoritması@{surfalgoritması}!figsize@{figsize}}
+\index{figsize@{figsize}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{figsize}{figsize}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aa3911fcc1304a005d0776568a2d3445e} 
+surfalgoritması.\+figsize}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00105}{105}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a570bee4b5f3a77ecbd1e6ef5f8e03cf0}\index{surfalgoritması@{surfalgoritması}!final\_mask@{final\_mask}}
+\index{final\_mask@{final\_mask}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{final\_mask}{final\_mask}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a570bee4b5f3a77ecbd1e6ef5f8e03cf0} 
+surfalgoritması.\+final\+\_\+mask}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00223}{223}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a083ff919785e344f926153228dded6a7}\index{surfalgoritması@{surfalgoritması}!fontsize@{fontsize}}
+\index{fontsize@{fontsize}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{fontsize}{fontsize}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a083ff919785e344f926153228dded6a7} 
+surfalgoritması.\+fontsize}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00233}{233}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ae70c54ce1a92d2f1941ef522462c951a}\index{surfalgoritması@{surfalgoritması}!fontweight@{fontweight}}
+\index{fontweight@{fontweight}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{fontweight}{fontweight}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ae70c54ce1a92d2f1941ef522462c951a} 
+surfalgoritması.\+fontweight}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00241}{241}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a7e24caa2c5cfbe12451d5e8853634bff}\index{surfalgoritması@{surfalgoritması}!HAMMING\_THRESHOLD@{HAMMING\_THRESHOLD}}
+\index{HAMMING\_THRESHOLD@{HAMMING\_THRESHOLD}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{HAMMING\_THRESHOLD}{HAMMING\_THRESHOLD}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a7e24caa2c5cfbe12451d5e8853634bff} 
+float HAMMING\+\_\+\+THRESHOLD = 0.\+18}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00155}{155}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ac3034ee890420435fb506191f7c671fa}\index{surfalgoritması@{surfalgoritması}!image\_paths@{image\_paths}}
+\index{image\_paths@{image\_paths}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{image\_paths}{image\_paths}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ac3034ee890420435fb506191f7c671fa} 
+surfalgoritması.\+image\+\_\+paths = glob.\+glob("{}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.jpg"{}, recursive=True) + glob.\+glob("{}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+\texorpdfstring{$\ast$}{*}.png"{}, recursive=True)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00029}{29}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}\index{surfalgoritması@{surfalgoritması}!img\_bgr@{img\_bgr}}
+\index{img\_bgr@{img\_bgr}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{img\_bgr}{img\_bgr}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1} 
+surfalgoritması.\+img\+\_\+bgr = cv2.\+imread(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a1cfbee3f35d56196942a2231b34b1f86}{sample\+\_\+image\+\_\+path}})}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00090}{90}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_af6cef6dbd88a4e977c4e59cfa069922f}\index{surfalgoritması@{surfalgoritması}!img\_gray@{img\_gray}}
+\index{img\_gray@{img\_gray}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{img\_gray}{img\_gray}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_af6cef6dbd88a4e977c4e59cfa069922f} 
+surfalgoritması.\+img\+\_\+gray = cv2.\+cvt\+Color(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}{img\+\_\+bgr}}, cv2.\+COLOR\+\_\+\+BGR2\+GRAY)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00092}{92}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a38a5ddec8403befd11f5912e9a8d1737}\index{surfalgoritması@{surfalgoritması}!img\_rgb@{img\_rgb}}
+\index{img\_rgb@{img\_rgb}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{img\_rgb}{img\_rgb}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a38a5ddec8403befd11f5912e9a8d1737} 
+surfalgoritması.\+img\+\_\+rgb = cv2.\+cvt\+Color(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_afe9b2de3db2e6eb9ab8ea150a59f74e1}{img\+\_\+bgr}}, cv2.\+COLOR\+\_\+\+BGR2\+RGB)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00091}{91}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aa4ac2e5e8ff8e10d445f8a53fc773253}\index{surfalgoritması@{surfalgoritması}!keypoints@{keypoints}}
+\index{keypoints@{keypoints}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{keypoints}{keypoints}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aa4ac2e5e8ff8e10d445f8a53fc773253} 
+surfalgoritması.\+keypoints = detector.\+keypoints}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00100}{100}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ab5b03a9cd45b648d567e60eb9f00d335}\index{surfalgoritması@{surfalgoritması}!label@{label}}
+\index{label@{label}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{label}{label}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ab5b03a9cd45b648d567e60eb9f00d335} 
+surfalgoritması.\+label}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00108}{108}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a41347c44ab53cb3ebd90add6c9d23a75}\index{surfalgoritması@{surfalgoritması}!linewidth@{linewidth}}
+\index{linewidth@{linewidth}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{linewidth}{linewidth}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a41347c44ab53cb3ebd90add6c9d23a75} 
+surfalgoritması.\+linewidth}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00189}{189}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a5639ee859f8c1af9b485f398b7a9760f}\index{surfalgoritması@{surfalgoritması}!marker@{marker}}
+\index{marker@{marker}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{marker}{marker}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a5639ee859f8c1af9b485f398b7a9760f} 
+surfalgoritması.\+marker}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00108}{108}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_adc236e00a32edc06128ef5aea37b6a8c}\index{surfalgoritması@{surfalgoritması}!mask\_blurred@{mask\_blurred}}
+\index{mask\_blurred@{mask\_blurred}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{mask\_blurred}{mask\_blurred}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_adc236e00a32edc06128ef5aea37b6a8c} 
+surfalgoritması.\+mask\+\_\+blurred = cv2.\+Gaussian\+Blur(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_abf4f3858d107264ff4507183d3e2c626}{mask\+\_\+image}}, (15, 15), 0)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00222}{222}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_abf4f3858d107264ff4507183d3e2c626}\index{surfalgoritması@{surfalgoritması}!mask\_image@{mask\_image}}
+\index{mask\_image@{mask\_image}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{mask\_image}{mask\_image}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_abf4f3858d107264ff4507183d3e2c626} 
+surfalgoritması.\+mask\+\_\+image = np.\+zeros(img\+\_\+gray.\+shape, dtype=np.\+uint8)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00212}{212}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ab4cbf9fa6c35a2378fb61b983f32ef45}\index{surfalgoritması@{surfalgoritması}!matches@{matches}}
+\index{matches@{matches}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{matches}{matches}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ab4cbf9fa6c35a2378fb61b983f32ef45} 
+list matches = \+[$\,$]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00158}{158}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_ac5dab75bd909412a47c9a28fae89fc36}\index{surfalgoritması@{surfalgoritması}!min\_dist@{min\_dist}}
+\index{min\_dist@{min\_dist}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{min\_dist}{min\_dist}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_ac5dab75bd909412a47c9a28fae89fc36} 
+surfalgoritması.\+min\+\_\+dist = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}{distance\+\_\+matrix}}\+[i]\+\+[\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}{nearest\+\_\+idx}}]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00163}{163}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a0960b1a45754d652c223b8801936e608}\index{surfalgoritması@{surfalgoritması}!MIN\_PIXEL\_DIST@{MIN\_PIXEL\_DIST}}
+\index{MIN\_PIXEL\_DIST@{MIN\_PIXEL\_DIST}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{MIN\_PIXEL\_DIST}{MIN\_PIXEL\_DIST}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a0960b1a45754d652c223b8801936e608} 
+int MIN\+\_\+\+PIXEL\+\_\+\+DIST = 40}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00156}{156}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}\index{surfalgoritması@{surfalgoritması}!nearest\_idx@{nearest\_idx}}
+\index{nearest\_idx@{nearest\_idx}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{nearest\_idx}{nearest\_idx}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6} 
+surfalgoritması.\+nearest\+\_\+idx = np.\+argmin(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a7c09c5730e005fc9827089f21306b047}{distance\+\_\+matrix}}\+[i]\+)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00162}{162}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}\index{surfalgoritması@{surfalgoritması}!p1@{p1}}
+\index{p1@{p1}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{p1}{p1}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3} 
+surfalgoritması.\+p1 = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}{valid\+\_\+keypoints}}\+[i]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00167}{167}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}\index{surfalgoritması@{surfalgoritması}!p2@{p2}}
+\index{p2@{p2}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{p2}{p2}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc} 
+surfalgoritması.\+p2 = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}{valid\+\_\+keypoints}}\+[\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a618a893e0bdb4049c6e6999e74132ce6}{nearest\+\_\+idx}}]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00168}{168}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a436cc1759af209d222eb19d23a64f854}\index{surfalgoritması@{surfalgoritması}!pixel\_dist@{pixel\_dist}}
+\index{pixel\_dist@{pixel\_dist}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{pixel\_dist}{pixel\_dist}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a436cc1759af209d222eb19d23a64f854} 
+surfalgoritması.\+pixel\+\_\+dist = np.\+sqrt((\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}{p1}}\+[0]\+ -\/ \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}{p2}}\+[0]\+)\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}2 + (\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aaf5a6171e029f2ccbfb720beeb2465b3}{p1}}\+[1]\+ -\/ \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a954abc40caccb974b747a34098efdadc}{p2}}\+[1]\+)\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}2)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00170}{170}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_af1a5e26cb3fd6dc6ac8774bb572cd6be}\index{surfalgoritması@{surfalgoritması}!s@{s}}
+\index{s@{s}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{s}{s}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_af1a5e26cb3fd6dc6ac8774bb572cd6be} 
+surfalgoritması.\+s}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00108}{108}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a1cfbee3f35d56196942a2231b34b1f86}\index{surfalgoritması@{surfalgoritması}!sample\_image\_path@{sample\_image\_path}}
+\index{sample\_image\_path@{sample\_image\_path}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{sample\_image\_path}{sample\_image\_path}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a1cfbee3f35d56196942a2231b34b1f86} 
+surfalgoritması.\+sample\+\_\+image\+\_\+path = next((img for img in \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}{all\+\_\+images}} if "{}tamp"{} in img.\+lower()), \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a0ecbd2e770d66f2864867257df7f38dd}{all\+\_\+images}}\+[0]\+)}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00085}{85}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a4d5616a21c3e78f549a95f018aa0e5ca}\index{surfalgoritması@{surfalgoritması}!src\_pts@{src\_pts}}
+\index{src\_pts@{src\_pts}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{src\_pts}{src\_pts}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a4d5616a21c3e78f549a95f018aa0e5ca} 
+list src\+\_\+pts = \+[$\,$]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00201}{201}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a626ecf51baa1d31909035dcf17fe4e12}\index{surfalgoritması@{surfalgoritması}!surf\_detector@{surf\_detector}}
+\index{surf\_detector@{surf\_detector}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{surf\_detector}{surf\_detector}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a626ecf51baa1d31909035dcf17fe4e12} 
+surfalgoritması.\+surf\+\_\+detector = CENSURE(min\+\_\+scale=1, max\+\_\+scale=4, mode=\textquotesingle{}STAR\textquotesingle{})}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00017}{17}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_acc29b06bdfa91267cf5d90dc28da117d}\index{surfalgoritması@{surfalgoritması}!uploaded@{uploaded}}
+\index{uploaded@{uploaded}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{uploaded}{uploaded}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_acc29b06bdfa91267cf5d90dc28da117d} 
+surfalgoritması.\+uploaded = files.\+upload()}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00263}{263}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a0a5bd89acb94dd6171c405349cd4f0c7}\index{surfalgoritması@{surfalgoritması}!uploaded\_file\_name@{uploaded\_file\_name}}
+\index{uploaded\_file\_name@{uploaded\_file\_name}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{uploaded\_file\_name}{uploaded\_file\_name}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a0a5bd89acb94dd6171c405349cd4f0c7} 
+surfalgoritması.\+uploaded\+\_\+file\+\_\+name = list(uploaded.\+keys())\+[0]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00267}{267}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
+\Hypertarget{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f}\index{surfalgoritması@{surfalgoritması}!valid\_keypoints@{valid\_keypoints}}
+\index{valid\_keypoints@{valid\_keypoints}!surfalgoritması@{surfalgoritması}}
+\doxysubsubsection{\texorpdfstring{valid\_keypoints}{valid\_keypoints}}
+{\footnotesize\ttfamily \label{namespacesurfalgoritmas_xC4_xB1_a5eb863321cead637346233c438947b8f} 
+surfalgoritması.\+valid\+\_\+keypoints = \doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_aa4ac2e5e8ff8e10d445f8a53fc773253}{keypoints}}\+[:\+len(\doxymbox{\hyperlink{namespacesurfalgoritmas_xC4_xB1_a02a931408e6ba6a7ea76ddd76b03bded}{descriptors}})]\+}
+
+
+
+Definition at line \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source_l00131}{131}} of file \doxymbox{\hyperlink{surfalgoritmas_xC4_xB1_8py_source}{surfalgoritması.\+py}}.
+
