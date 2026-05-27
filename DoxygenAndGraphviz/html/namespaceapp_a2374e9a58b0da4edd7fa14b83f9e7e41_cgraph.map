@@ -1,7 +1,0 @@
-<map id="app.health" name="app.health">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,87,57"/>
-<area shape="rect" id="Node000002" href="$namespaceapp.html#ae367aaf1e70a7a3688ec0586f1d26b2c" title=" " alt="" coords="135,5,279,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,35,121,31,117,34,88,40"/>
-<area shape="rect" id="Node000003" href="$namespaceapp.html#ac9841bbf00559f1bbd4af3094867b26a" title=" " alt="" coords="151,56,263,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="87,48,138,57,133,59,87,53"/>
-</map>

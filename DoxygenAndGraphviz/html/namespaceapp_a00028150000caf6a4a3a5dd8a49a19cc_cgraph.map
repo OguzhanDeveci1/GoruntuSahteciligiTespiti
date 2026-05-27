@@ -1,9 +1,0 @@
-<map id="app.run_ai_detection" name="app.run_ai_detection">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,43,147,69"/>
-<area shape="rect" id="Node000002" href="$namespaceapp.html#ac755bcc5b3bd53691daa617825171672" title=" " alt="" coords="195,5,323,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,42,182,39,177,40,148,47"/>
-<area shape="rect" id="Node000004" href="$namespaceapp.html#a0dc9bf64163239cac906b92908155c04" title=" " alt="" coords="224,72,294,99"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="147,65,211,77,206,78,147,70"/>
-<area shape="rect" id="Node000003" href="$namespaceapp.html#a0198cb2208917fb3a1fa5927d0cb23c2" title=" " alt="" coords="371,13,471,40"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,24,358,26,353,27,324,29"/>
-</map>
